@@ -1,8 +1,6 @@
 import glob,bisect
-p,=glob.glob("/input/*")
-a=map(int,open(p).read().split()[1:])
-w=open(f"/out{p[3:-2]}out","w").write
-for n in a:
+[p]=glob.glob('/input/*');f=open(p);next(f);w=open('/output/'+p[7:-2]+'out','w')
+for _ in f:
  t=[]
- for e in map(next,[a]*n):p=bisect.bisect_left(t,e);t[p:p+1]=e,
- w(f"{len(t)}\n")
+ for x in map(int,next(f).split()):j=bisect.bisect(t,x-1);t[j:j+1]=[x]
+ w.write(f'{len(t)}\n')
